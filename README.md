@@ -1,5 +1,3 @@
-
-```markdown
 # Transboundary Smog Analytics and Forecasting
 
 **Season-aware daily PM₂.₅ forecasting for Lahore, Delhi, Faisalabad, and Multan**  
