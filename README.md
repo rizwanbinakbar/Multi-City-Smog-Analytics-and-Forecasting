@@ -13,7 +13,6 @@ A daily PM₂.₅ forecasting project for **Lahore, Delhi, Faisalabad, and Multa
 ├── modeling_analysis.py
 ├── requirements.txt
 └── assets/
-    └── figures/
         ├── shap_summary.png
         ├── quantile_prediction_intervals.png
         └── worst_days_actual_vs_predicted.png
