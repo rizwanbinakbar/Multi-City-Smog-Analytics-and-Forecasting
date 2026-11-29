@@ -113,19 +113,19 @@ The notebook's CQR evaluation printed **67.65% coverage before calibration and 7
 
 This graph summarizes which features had the largest influence on the LightGBM t+1 forecast. Use a readable image size and keep the feature labels visible.
 
-![SHAP feature importance for the LightGBM t+1 forecast](assets/figures/shap_summary.png)
+![SHAP feature importance for the LightGBM t+1 forecast](assets/shap_summary.png)
 
 ### Quantile regression and prediction intervals
 
 This graph can show the forecast, observed PM₂.₅, and the 10th-to-90th percentile range. Please label whether the displayed interval is before or after CQR calibration so readers can interpret it correctly.
 
-![Quantile prediction interval and observed PM2.5](assets/figures/quantile_prediction_intervals.png)
+![Quantile prediction interval and observed PM2.5](assets/quantile_prediction_intervals.png)
 
 ### Actual and predicted pollution on the worst days
 
 This graph compares observed next-day PM₂.₅ with the model's prediction for the highest-pollution days. Include the date range and units on the chart.
 
-![Actual versus predicted PM2.5 on the highest-pollution days](assets/figures/worst_days_actual_vs_predicted.png)
+![Actual versus predicted PM2.5 on the highest-pollution days](assets/worst_days_actual_vs_predicted.png)
 
 ## About the OpenAQ comparison
 
