@@ -1,6 +1,6 @@
 # Transboundary Smog Analytics and Forecasting
 
-A daily PM₂.₅ forecasting project for **Lahore, Delhi, Faisalabad, and Multan**. It combines air-quality and weather data from Open-Meteo with machine-learning models to explore how well daily pollution levels can be forecast one to three days ahead.
+A daily PM₂.₅ forecasting project for **Lahore, Faisalabad, Delhi, and Multan (My city)**. It combines air-quality and weather data from Open-Meteo with machine-learning models to explore how well daily pollution levels can be forecast one to three days ahead.
 
 > **Please note:** PM₂.₅ and PM₁₀ in this project are modeled CAMS reanalysis values provided through Open-Meteo, not direct readings from local air-quality sensors. Gridded model data can smooth short-lived local pollution peaks. These results are for research and retrospective analysis, not public-health alerts.
 
@@ -17,8 +17,6 @@ A daily PM₂.₅ forecasting project for **Lahore, Delhi, Faisalabad, and Multa
         ├── quantile_prediction_intervals.png
         └── worst_days_actual_vs_predicted.png
 ```
-
-Keep downloaded datasets and generated reports in local `data/` and `reports/` folders. These folders and CSV files should be excluded from Git by `.gitignore`. The notebook is not included in the final project layout.
 
 ## Project workflow
 
@@ -40,7 +38,7 @@ The project has two main steps:
 
 The pipeline fetches hourly PM₂.₅ and PM₁₀ from the Open-Meteo Air Quality API and hourly temperature, humidity, pressure, precipitation, wind speed, and wind direction from the Historical Weather API. Hourly timestamps are stored in UTC; daily summaries use each city's local calendar day. Requests are split into date chunks and transient failures are retried.
 
-Wind direction is circular—for example, 359° and 1° are close together—so the script converts wind speed and direction into east/west and north/south components before calculating daily averages. Days with fewer than **18 valid hourly PM₂.₅ readings** have their daily PM summary values marked missing. The pipeline does not fill missing values. This avoids hiding data gaps and leaves imputation to the training process, where it can be fitted without using future data.
+Wind direction is circular-for example, 359° and 1° are close together—so the script converts wind speed and direction into east/west and north/south components before calculating daily averages. Days with fewer than **18 valid hourly PM₂.₅ readings** have their daily PM summary values marked missing. The pipeline does not fill missing values. This avoids hiding data gaps and leaves imputation to the training process, where it can be fitted without using future data.
 
 In the supplied notebook run, each city had **37,920 hourly records** from 2022-08-01 through 2026-11-27 UTC. After excluding partial local days at the start and end, the daily dataset had **1,577 days per city** (6,308 city-days total), covering 2022-08-04 through 2026-11-27. API archives may be revised, so future runs can produce different values.
 
@@ -131,12 +129,6 @@ This graph compares observed next-day PM₂.₅ with the model's prediction for 
 
 The notebook's requests to the OpenAQ v2 endpoint returned HTTP 410. The notebook then generated simulated reference values and reported Delhi/Lahore ratios of 1.19 and 1.09. **Those ratios are based on simulated data, not actual sensor observations**, and should not be presented as measured CAMS bias. Any OpenAQ comparison should use real matched observations and check station location, units, averaging period, date coverage, and time zone.
 
-## Should the CSV data be uploaded?
-
-Usually, do not commit the full raw hourly CSVs or generated results to the source repository. They can make the repository large, are reproducible from the data script, and can change when the upstream archive is updated. Keep `data/`, `reports/`, and generated CSV files ignored, and explain how to regenerate them.
-
-If readers need a fixed dataset to reproduce a paper, publish a versioned dataset separately with its source, date range, license, and processing notes. A small, clearly labeled sample CSV can be included for testing or demonstration. Do not include simulated OpenAQ observations as if they were measured data.
-
 ## Install and run
 
 Python 3.10 or later is recommended. TensorFlow support depends on the operating system and Python version; use a compatible environment.
@@ -167,3 +159,14 @@ The scripts write downloaded data under `data/` and evaluation outputs under `re
 
 - [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api)
 - [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api)
+
+<div align="center">
+
+---
+
+*Thanks for reading.*
+
+**Best,**  
+**Rizwan Khan**
+
+</div>
